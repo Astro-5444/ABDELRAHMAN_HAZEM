@@ -98,6 +98,10 @@ body{font-family:var(--sans);background:var(--bg);color:var(--paper);overflow-x:
 .hero-h1 em{font-style:italic;}
 .hero-desc{font-size:1.5rem;font-weight:300;line-height:1.6;color:var(--dim);max-width:46rem;animation:fadeUp .9s .7s both;}
 .hero-btns{display:flex;gap:1.2rem;flex-wrap:wrap;animation:fadeUp .9s .85s both;}
+.hero-btn{display:inline-flex;align-items:center;gap:.9rem;}
+.hero-btn svg{width:1.5rem;height:1.5rem;flex-shrink:0;}
+.hero-icon-linkedin{color:#0A66C2;}
+.hero-btn:hover .hero-icon-linkedin{color:#3396E0;}
 .btn-gold{padding:1.2rem 2.8rem;background:var(--gold);color:var(--ink);font-size:1.2rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;transition:opacity .2s;}
 .btn-gold:hover{opacity:.82;}
 .btn-ghost{padding:1.2rem 2.8rem;background:transparent;color:var(--paper);font-size:1.2rem;font-weight:400;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);cursor:pointer;text-decoration:none;transition:border-color .2s;}
@@ -492,6 +496,9 @@ body.dark .hero-stat-l{color:rgba(245,240,230,.4);}
 body.dark .hero-micro{color:rgba(245,240,230,.4);}
 body.dark .btn-ghost{color:#f5f0e6;border-color:rgba(245,240,230,.15);}
 body.dark .btn-ghost:hover{border-color:rgba(245,240,230,.4);}
+/* Gold surfaces keep dark text in both themes */
+body.dark .btn-gold,
+body.dark .proj-link{color:#1c1a14;}
 
 body.dark .paper-section{
   background:
