@@ -9,14 +9,14 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- theme ---------- */
+  /* Dark on every load; the toggle only changes the current visit. */
   var themeColor = document.getElementById('themeColor');
   var themeToggles = Array.prototype.slice.call(document.querySelectorAll('[data-theme-toggle]'));
 
-  function applyTheme(theme, persist) {
+  try { localStorage.removeItem('theme'); } catch (e) {}
+
+  function applyTheme(theme) {
     doc.setAttribute('data-theme', theme);
-    if (persist) {
-      try { localStorage.setItem('theme', theme); } catch (e) {}
-    }
     if (themeColor) {
       themeColor.setAttribute('content', theme === 'light' ? '#eeede7' : '#0b0c0c');
     }
@@ -30,12 +30,12 @@
     });
   }
 
-  applyTheme(doc.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
+  applyTheme('dark');
 
   themeToggles.forEach(function (button) {
     button.addEventListener('click', function () {
       var next = doc.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      applyTheme(next, true);
+      applyTheme(next);
     });
   });
 
@@ -284,6 +284,8 @@
     var L2 = 130;
     var MIN_R = 78;
     var MAX_R = 272;
+    var A1_MIN = 0.5 * Math.PI / 180;
+    var A1_MAX = Math.PI - 0.5 * Math.PI / 180;
     var DEFAULT_TARGET = { x: 430, y: 250 };
 
     var state = {
@@ -301,17 +303,30 @@
       var dx = point.x - BX;
       var dy = BY - point.y;
       var radius = Math.sqrt(dx * dx + dy * dy);
-      if (!radius) return { x: BX, y: BY - MIN_R };
+      var bearing = radius ? Math.atan2(dy, dx) : Math.PI / 2;
 
-      var clamped = Math.max(MIN_R, Math.min(MAX_R, radius));
-      var x = BX + (dx / radius) * clamped;
-      var y = BY - (dy / radius) * clamped;
+      var r = Math.max(MIN_R, Math.min(MAX_R, radius));
 
-      if (y > BY - 12) y = BY - 12;
-      if (y < 38) y = 38;
-      if (x < 24) x = 24;
-      if (x > 576) x = 576;
-      return { x: x, y: y };
+      // Mirror the solver's elbow-down branch so the shoulder limit is exact:
+      // a1 = bearing - offset, with offset <= 0.
+      var c2 = (r * r - L1 * L1 - L2 * L2) / (2 * L1 * L2);
+      c2 = Math.max(-1, Math.min(1, c2));
+      var s2 = -Math.sqrt(Math.max(0, 1 - c2 * c2));
+      var offset = Math.atan2(L2 * s2, L1 + L2 * c2);
+      var lo = A1_MIN + offset;
+      var arc = A1_MAX - A1_MIN;
+      // Circular clamp so the target never flips to the far side of the base.
+      var delta = bearing - lo;
+      delta = ((delta % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      if (delta > arc) {
+        delta = (delta - arc) < (Math.PI * 2 - delta) ? arc : 0;
+      }
+      bearing = lo + delta;
+
+      return {
+        x: BX + Math.cos(bearing) * r,
+        y: BY - Math.sin(bearing) * r
+      };
     }
 
     function solve(point) {
