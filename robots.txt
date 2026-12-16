@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Assets and documents are public portfolio material.
+Sitemap: https://astro-5444.github.io/ABDELRAHMAN_HAZEM/sitemap.xml

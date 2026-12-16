@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A.H. Khalil">
+  <rect width="64" height="64" fill="#0b0c0c"/>
+  <path d="M17 47 L29 19 L41 35" fill="none" stroke="#f0f0eb" stroke-width="5" stroke-linejoin="miter"/>
+  <circle cx="17" cy="47" r="5" fill="#f1502a"/>
+  <circle cx="29" cy="19" r="4.5" fill="#f0f0eb"/>
+  <circle cx="41" cy="35" r="4.5" fill="#f1502a"/>
+  <rect x="46" y="46" width="7" height="7" fill="#f1502a"/>
+</svg>
