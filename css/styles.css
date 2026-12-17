@@ -386,7 +386,6 @@ ul,ol{list-style:none}
 .portrait-frame picture{display:block;overflow:hidden}
 .portrait-frame img{
   width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 18%;
-  filter:grayscale(1) contrast(1.06);
 }
 .portrait-tag{
   position:absolute;right:16px;bottom:20px;padding:3px 6px;
