@@ -3,103 +3,61 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>404 — Signal lost / Abdelrahman Hazem Khalil</title>
+<title>Page not found — Abdelrahman Hazem Khalil</title>
 <meta name="robots" content="noindex"/>
-<link rel="icon" href="/ABDELRAHMAN_HAZEM/favicon.svg" type="image/svg+xml"/>
+<meta name="theme-color" content="#0d1117" id="themeColor"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<style>
-  :root{
-    --bg:#0b0c0c;--text:#f0f0eb;--text-2:#b7bab4;--muted:#858a84;
-    --line:rgba(240,240,235,.16);--accent:#f1502a;
-    --sans:'Archivo',Arial,sans-serif;--mono:'IBM Plex Mono',monospace;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    min-height:100svh;display:flex;flex-direction:column;
-    background:var(--bg);color:var(--text);font-family:var(--sans);
-    -webkit-font-smoothing:antialiased;
-  }
-  body::before{
-    content:'';position:fixed;inset:0;pointer-events:none;
-    background-image:
-      linear-gradient(to right,var(--line) 1px,transparent 1px),
-      linear-gradient(to bottom,var(--line) 1px,transparent 1px);
-    background-size:64px 64px;opacity:.18;
-    mask-image:radial-gradient(circle at 50% 40%,#000,transparent 78%);
-    -webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 78%);
-  }
-  header{
-    display:flex;justify-content:space-between;align-items:center;
-    padding:24px clamp(20px,5vw,56px);border-bottom:1px solid var(--line);
-    font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--muted);position:relative;z-index:1;
-  }
-  header a{color:var(--text);text-decoration:none;font-family:var(--sans);font-size:1.15rem;font-weight:700;letter-spacing:-.05em}
-  header a span{color:var(--accent)}
-  main{
-    flex:1;display:flex;flex-direction:column;justify-content:center;
-    padding:clamp(40px,8vh,90px) clamp(20px,5vw,56px);position:relative;z-index:1;
-  }
-  .code{
-    font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px;
-  }
-  .code::before{content:'';width:6px;height:6px;background:var(--accent)}
-  h1{
-    margin-top:22px;font-size:clamp(3.2rem,14vw,10rem);font-weight:700;
-    line-height:.85;letter-spacing:-.07em;text-transform:uppercase;
-  }
-  h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--text)}
-  p{
-    margin-top:26px;max-width:46ch;font-size:clamp(.98rem,1.3vw,1.1rem);
-    line-height:1.65;color:var(--text-2);
-  }
-  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-  .btn{
-    display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 18px;
-    border:1px solid var(--line);text-decoration:none;
-    font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
-    color:var(--text);transition:background .2s,color .2s,border-color .2s;
-  }
-  .btn--primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-  .btn:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
-  footer{
-    display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;
-    padding:18px clamp(20px,5vw,56px);border-top:1px solid var(--line);
-    font-family:var(--mono);font-size:.52rem;letter-spacing:.07em;
-    text-transform:uppercase;color:var(--muted);position:relative;z-index:1;
-  }
-  footer a{color:var(--text-2);text-decoration:none}
-  footer a:hover{color:var(--accent)}
-  @media (prefers-reduced-motion:no-preference){
-    main>*{animation:rise .7s cubic-bezier(.16,1,.3,1) both}
-    h1{animation-delay:.06s}p{animation-delay:.12s}.actions{animation-delay:.18s}
-    @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/styles.css"/>
+<script>
+  try {
+    var savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
+    var savedLanguage = localStorage.getItem('language');
+    if (savedLanguage === 'ar') {
+      document.documentElement.setAttribute('lang', 'ar');
+      document.documentElement.setAttribute('dir', 'rtl');
+      document.documentElement.setAttribute('data-language', 'ar');
+    }
+  } catch (e) {}
+</script>
 </head>
-<body>
-<header>
-  <a href="/ABDELRAHMAN_HAZEM/">AHK<span>.</span></a>
-  <span>Error 404 / path not found</span>
+<body class="error-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Abdelrahman Hazem Khalil, portfolio home"><span class="brand-mark">AHK<span>.</span></span><span class="brand-full">Abdelrahman Hazem Khalil</span></a>
+    <div class="header-actions">
+      <a class="header-contact" href="index.html#contact">Contact</a>
+      <button class="language-toggle" type="button" data-language-toggle aria-label="Switch to Arabic"><span data-language-label>العربية</span></button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode"><span class="theme-mark" aria-hidden="true"></span><span class="theme-label">Light</span></button>
+    </div>
+  </div>
 </header>
 
-<main>
-  <p class="code">Signal lost</p>
-  <h1>4<em>0</em>4</h1>
-  <p>The page you requested does not exist, or it moved. Use the link below to return to the portfolio and the engineering record.</p>
-  <div class="actions">
-    <a class="btn btn--primary" href="/ABDELRAHMAN_HAZEM/">Return home →</a>
-    <a class="btn" href="/ABDELRAHMAN_HAZEM/#systems">Selected systems</a>
-    <a class="btn" href="/ABDELRAHMAN_HAZEM/#contact">Contact</a>
-  </div>
+<main class="error-main" id="main">
+  <section class="error-card" aria-labelledby="error-title">
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Error 404</p>
+    <h1 id="error-title">Page not found</h1>
+    <p>The link may be outdated or the page may have moved. Return to the portfolio to explore the engineering record.</p>
+    <div class="error-actions">
+      <a class="btn btn--primary" href="index.html">Return to portfolio <span aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="index.html#projects">View projects</a>
+      <a class="btn btn--ghost" href="index.html#contact">Contact</a>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <span>Abdelrahman Hazem Khalil / Mechatronics Engineer</span>
-  <span><a href="https://github.com/Astro-5444" target="_blank" rel="noopener noreferrer">GitHub ↗</a> &nbsp; <a href="https://www.linkedin.com/in/abdelrahman-hazem-khalil/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></span>
+<footer class="footer error-footer">
+  <div class="footer-inner">
+    <div class="footer-identity"><a class="brand" href="index.html"><span class="brand-mark">AHK<span>.</span></span></a><p>Mechatronics engineer · Robotics, machine vision &amp; intelligent automation</p></div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> Abdelrahman Hazem Khalil</span><span><a href="https://github.com/Astro-5444" target="_blank" rel="noopener noreferrer">GitHub ↗</a> &nbsp; <a href="https://www.linkedin.com/in/abdelrahman-hazem-khalil/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></span></div>
+  </div>
 </footer>
+<script src="js/i18n.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>
